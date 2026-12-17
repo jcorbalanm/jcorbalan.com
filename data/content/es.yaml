@@ -12,11 +12,11 @@ nav:
   cta: { label: "Hablemos", href: "#contacto" }
 
 hero:
-  status: "Actualmente preparando la CKA"
+  status: "Actualmente preparando el CKA"
   eyebrow: "Platform · DevOps · SRE — Barcelona"
   title_a: "Kubernetes,"
   title_b: "del hierro al pod."
-  lead: "Soy Julio, ingeniero informático. No me quedo en los tutoriales: diseño, monto y opero mi propia plataforma —clúster Proxmox, Kubernetes en alta disponibilidad con Talos Linux, más de 20 servicios detrás de Traefik— y la uso a diario. Quiero hacer eso mismo en un equipo de plataforma."
+  lead: "Soy Julio, ingeniero informático. No me quedo en los tutoriales: diseño, monto y opero mi propia plataforma —clúster Proxmox, Kubernetes en alta disponibilidad con Talos Linux, más de 20 servicios detrás de Traefik— y la uso a diario. Linux es mi sistema de escritorio desde hace más de 6 años y lo administro en servidores desde 2023. Quiero hacer eso mismo en un equipo de plataforma."
   primary: { label: "Ver la plataforma", href: "#plataforma" }
   secondary: { label: "GitHub", href: "https://github.com/jcorbalanm" }
   cv: { label: "CV (PDF)", href: "/Julio_Corbalán_Moreno_CV_ES.pdf" }

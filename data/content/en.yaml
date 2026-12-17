@@ -16,7 +16,7 @@ hero:
   eyebrow: "Platform · DevOps · SRE — Barcelona"
   title_a: "Kubernetes,"
   title_b: "from metal to pod."
-  lead: "I'm Julio, a computer engineer. I don't stop at tutorials: I design, build and run my own platform —a Proxmox cluster, highly available Kubernetes on Talos Linux, 20+ services behind Traefik— and I rely on it every day. I want to do exactly that on a platform team."
+  lead: "I'm Julio, a computer engineer. I don't stop at tutorials: I design, build and run my own platform —a Proxmox cluster, highly available Kubernetes on Talos Linux, 20+ services behind Traefik— and I rely on it every day. Linux has been my desktop OS for 6+ years, and I've run it on servers since 2023. I want to do exactly that on a platform team."
   primary: { label: "See the platform", href: "#plataforma" }
   secondary: { label: "GitHub", href: "https://github.com/jcorbalanm" }
   cv: { label: "CV (PDF)", href: "/Julio_Corbalán_Moreno_CV_EN.pdf" }
