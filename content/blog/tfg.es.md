@@ -1,5 +1,6 @@
 ---
 title: 'Trabajo Fin de Grado: Sistema Kubeflow para Deep Learning'
+description: 'Mi TFG: un sistema Kubeflow sobre Proxmox y Talos Linux para que varios investigadores entrenen modelos de deep learning en una máquina con dos RTX 4090.'
 date: 2026-01-22T17:14:00+01:00
 draft: false
 tags:

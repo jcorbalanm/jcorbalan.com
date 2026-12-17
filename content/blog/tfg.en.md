@@ -1,5 +1,6 @@
 ---
 title: 'Final Degree Project: Kubeflow system for Deep Learning'
+description: 'My final degree project: a Kubeflow system on Proxmox and Talos Linux so several researchers can train deep learning models on a dual RTX 4090 machine.'
 date: 2026-01-22T17:14:00+01:00
 draft: false
 tags:

@@ -5,12 +5,18 @@
   <meta charset="utf-8">
   <script>document.documentElement.classList.add("js")</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ $c.meta.title }}</title>
-  <meta name="description" content="{{ $c.meta.description }}">
+  {{- $title := $c.meta.title }}
+  {{- $desc := $c.meta.description }}
+  {{- if not .IsHome }}
+    {{- $title = printf "%s · %s" .Title site.Title }}
+    {{- with .Description }}{{ $desc = . }}{{ end }}
+  {{- end }}
+  <title>{{ $title }}</title>
+  <meta name="description" content="{{ $desc }}">
   <meta name="theme-color" content="#07080c">
-  <meta property="og:title" content="{{ $c.meta.title }}">
-  <meta property="og:description" content="{{ $c.meta.description }}">
-  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ $title }}">
+  <meta property="og:description" content="{{ $desc }}">
+  <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
   <meta property="og:url" content="{{ .Permalink }}">
   <link rel="canonical" href="{{ .Permalink }}">
   {{- range .AllTranslations }}

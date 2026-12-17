@@ -1,5 +1,6 @@
 ---
 title: 'Talos Linux: Levantando Kubernetes de la forma correcta'
+description: 'Ventajas, desventajas y mi experiencia con Talos Linux, la distribución inmutable y sin SSH diseñada solo para ejecutar Kubernetes.'
 date: 2025-08-12T8:45:00+01:00
 draft: false
 tags: 

@@ -1,5 +1,6 @@
 ---
 title: 'Talos Linux: Kubernetes setup the right way'
+description: 'Pros, cons and my experience with Talos Linux, the immutable, SSH-less distribution built only to run Kubernetes.'
 date: 2025-08-12T8:45:00+01:00
 draft: false
 tags: 

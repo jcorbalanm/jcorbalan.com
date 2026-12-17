@@ -11,20 +11,24 @@ const io = new IntersectionObserver((entries) => {
   }
 }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
 document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
-
+document.documentElement.classList.add("reveal-observing");
 
 // Live GitHub stars (falls back to the static number in the HTML)
+const bestEffortSessionStorage = {
+  get(k) { try { return JSON.parse(sessionStorage.getItem(k)); } catch (_) { return null; } },
+  set(k, v) { try { sessionStorage.setItem(k, JSON.stringify(v)); } catch (_) {} },
+};
 document.querySelectorAll("[data-repo]").forEach(async (el) => {
   const key = "stars:" + el.dataset.repo;
-  const cached = JSON.parse(sessionStorage.getItem(key) || "null");
   const paint = (n) => { if (Number.isFinite(n)) el.querySelector("b").textContent = n; };
-  if (cached) return paint(cached);
+  const cached = bestEffortSessionStorage.get(key);
+  if (Number.isFinite(cached)) return paint(cached);
   try {
     const r = await fetch("https://api.github.com/repos/" + el.dataset.repo);
     if (!r.ok) return;
     const n = (await r.json()).stargazers_count;
-    sessionStorage.setItem(key, JSON.stringify(n));
     paint(n);
+    bestEffortSessionStorage.set(key, n);
   } catch (_) { /* offline or rate-limited */ }
 });
 
@@ -36,7 +40,7 @@ document.querySelectorAll("[data-lang-switch]").forEach((a) => {
     document.querySelectorAll("main section[id]").forEach((s) => {
       if (s.getBoundingClientRect().top <= line) current = s.id;
     });
-    if (current && window.scrollY > 200) a.hash = current;
+    a.hash = current && window.scrollY > 200 ? current : "";
   });
 });
 
