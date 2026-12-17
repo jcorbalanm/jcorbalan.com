@@ -144,6 +144,13 @@ blog:
   toc: "On this page"
   cta: "Like how I work? Let's talk."
 
+notfound:
+  kicker: "404"
+  title: "This page doesn't exist."
+  lead: "The link may come from the old version of the site, or I may have moved it."
+  home: "Back to home"
+  blog: "Read the blog"
+
 contact:
   kicker: "06 · Contact"
   title: "Does your platform team need someone who already runs Kubernetes for fun?"

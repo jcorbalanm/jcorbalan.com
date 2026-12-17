@@ -45,13 +45,13 @@ document.querySelectorAll("[data-lang-switch]").forEach((a) => {
 });
 
 // Highlight the current section in a post's table of contents
-const tocLinks = [...document.querySelectorAll(".toc a")];
-if (tocLinks.length) {
-  const heads = tocLinks.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1)))).filter(Boolean);
+const tocEntries = [...document.querySelectorAll(".toc a")]
+  .map((link) => ({ link, heading: document.getElementById(decodeURIComponent(link.hash.slice(1))) }))
+  .filter((entry) => entry.heading);
+if (tocEntries.length) {
   const mark = () => {
-    let i = 0;
-    heads.forEach((h, k) => { if (h.getBoundingClientRect().top < 140) i = k; });
-    tocLinks.forEach((a, k) => a.classList.toggle("on", k === i));
+    const current = tocEntries.findLast((entry) => entry.heading.getBoundingClientRect().top < 140);
+    tocEntries.forEach((entry) => entry.link.classList.toggle("on", entry === current));
   };
   mark();
   window.addEventListener("scroll", mark, { passive: true });

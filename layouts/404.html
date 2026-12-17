@@ -1,0 +1,16 @@
+{{ define "main" }}
+{{- $c := index hugo.Data.content site.Language.Lang -}}
+{{ partial "header.html" . }}
+<main>
+  <section class="section section-top wrap">
+    <p class="kicker mono">{{ $c.notfound.kicker }}</p>
+    <h1 class="page-title">{{ $c.notfound.title }}</h1>
+    <p class="lead">{{ $c.notfound.lead }}</p>
+    <div class="actions">
+      <a class="btn" href="{{ "" | relLangURL }}">{{ $c.notfound.home }}</a>
+      <a class="btn btn-ghost" href="{{ "blog/" | relLangURL }}">{{ $c.notfound.blog }}</a>
+    </div>
+  </section>
+</main>
+{{ partial "footer.html" . }}
+{{ end }}

@@ -11,6 +11,9 @@
     {{- $title = printf "%s · %s" .Title site.Title }}
     {{- with .Description }}{{ $desc = . }}{{ end }}
   {{- end }}
+  {{- if eq .Kind "404" }}
+    {{- $title = printf "%s · %s" $c.notfound.title site.Title }}
+  {{- end }}
   <title>{{ $title }}</title>
   <meta name="description" content="{{ $desc }}">
   <meta name="theme-color" content="#07080c">
