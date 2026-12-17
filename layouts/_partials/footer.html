@@ -1,0 +1,5 @@
+{{- $c := index hugo.Data.content site.Language.Lang -}}
+<footer class="footer wrap">
+  <span class="mono">© {{ now.Year }} Julio Corbalán</span>
+  <span>{{ $c.footer.built }} <a href="{{ $c.footer.source.href }}" target="_blank" rel="noopener">{{ $c.footer.source.label }}</a></span>
+</footer>

@@ -1,0 +1,32 @@
+{{- $c := index hugo.Data.content site.Language.Lang -}}
+{{- $home := "" | relLangURL -}}
+{{- $page := . -}}
+<div class="bg" aria-hidden="true"><div class="bg-grid"></div><div class="bg-glow"></div></div>
+
+<header class="nav" data-nav>
+  <div class="wrap nav-inner">
+    <a class="brand" href="{{ $home }}"><span class="brand-mark">jc</span><span class="brand-name">julio corbalán</span></a>
+    <nav class="nav-links" aria-label="main">
+      {{- range $c.nav.links }}
+        {{- $href := .href }}
+        {{- if hasPrefix $href "#" }}{{ if not $page.IsHome }}{{ $href = printf "%s%s" $home $href }}{{ end }}
+        {{- else }}{{ $href = $href | relLangURL }}{{ end }}
+        {{- $active := and (not (hasPrefix .href "#")) (eq $page.Section (strings.TrimSuffix "/" .href)) }}
+        <a href="{{ $href }}"{{ if $active }} class="on" aria-current="page"{{ end }}>{{ .label }}</a>
+      {{- end }}
+    </nav>
+    <div class="nav-right">
+      {{- $cta := $c.nav.cta.href }}{{ if not $page.IsHome }}{{ $cta = printf "%s%s" $home $cta }}{{ end }}
+      <a class="btn btn-sm" href="{{ $cta }}">{{ $c.nav.cta.label }}</a>
+      <div class="lang">
+        {{- range site.Home.AllTranslations }}
+          {{- $lang := .Language.Lang }}{{ $label := .Language.Label }}
+          {{- $target := "" }}
+          {{- range $page.AllTranslations }}{{ if eq .Language.Lang $lang }}{{ $target = .RelPermalink }}{{ end }}{{ end }}
+          {{- if not $target }}{{ range site.Home.AllTranslations }}{{ if eq .Language.Lang $lang }}{{ $target = .RelPermalink }}{{ end }}{{ end }}{{ end }}
+          <a href="{{ $target }}" {{ if eq $lang site.Language.Lang }}class="on" aria-current="true"{{ end }} hreflang="{{ $lang }}" data-lang-switch>{{ $label }}</a>
+        {{- end }}
+      </div>
+    </div>
+  </div>
+</header>

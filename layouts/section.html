@@ -1,0 +1,13 @@
+{{ define "main" }}
+{{- $c := index hugo.Data.content site.Language.Lang -}}
+{{ partial "header.html" . }}
+<main>
+  <section class="section section-top wrap">
+    <p class="kicker mono">{{ $c.blog.kicker_page }}</p>
+    <h1 class="page-title">{{ $c.blog.title_page }}</h1>
+    <p class="lead">{{ $c.blog.lead }}</p>
+    {{ partial "post-list.html" (dict "pages" .Pages.ByDate.Reverse "c" $c) }}
+  </section>
+</main>
+{{ partial "footer.html" . }}
+{{ end }}

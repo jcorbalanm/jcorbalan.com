@@ -1,0 +1,205 @@
+{{ define "main" }}
+{{- $c := index hugo.Data.content site.Language.Lang -}}
+
+{{ partial "header.html" . }}
+
+<main>
+  <!-- HERO -->
+  <section class="hero wrap">
+    <div class="hero-copy">
+      <p class="pill"><span class="dot"></span>{{ $c.hero.status }}</p>
+      <p class="eyebrow">{{ $c.hero.eyebrow }}</p>
+      <h1>{{ $c.hero.title_a }}<br><span class="grad">{{ $c.hero.title_b }}</span></h1>
+      <p class="lead">{{ $c.hero.lead }}</p>
+      <div class="actions">
+        <a class="btn" href="{{ $c.hero.primary.href }}">{{ $c.hero.primary.label }} {{ partial "icon.html" "arrow" }}</a>
+        <a class="btn btn-ghost" href="{{ $c.hero.secondary.href }}" target="_blank" rel="noopener">{{ $c.hero.secondary.label }} {{ partial "icon.html" "out" }}</a>
+        <a class="btn btn-ghost" href="{{ $c.hero.cv.href }}" target="_blank" rel="noopener">{{ $c.hero.cv.label }} {{ partial "icon.html" "doc" }}</a>
+      </div>
+    </div>
+
+    <div class="topo reveal" aria-label="{{ $c.topology.title }}">
+      <div class="topo-head">
+        <span class="lights"><i></i><i></i><i></i></span>
+        <span class="mono">{{ $c.topology.title }}</span>
+        <span class="topo-live"><span class="dot"></span>{{ $c.topology.live }}</span>
+      </div>
+      <div class="topo-body">
+        <div class="topo-stack">
+          {{- range $i, $l := $c.topology.layers }}
+          <div class="layer" style="--i: {{ $i }}">
+            <span class="layer-name mono">{{ $l.name }}</span>
+            <div class="layer-items">
+              {{- range $l.items }}<span class="node">{{ . }}</span>{{ end }}
+            </div>
+          </div>
+          {{- end }}
+        </div>
+        <div class="topo-rail"><span class="mono">{{ $c.topology.rail }}</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="facts wrap">
+    {{- range $c.hero.facts }}
+    <div class="fact reveal"><strong>{{ .value }}</strong><span>{{ .label }}</span></div>
+    {{- end }}
+  </section>
+
+  <!-- PLATFORM -->
+  <section id="plataforma" class="section wrap">
+    <p class="kicker mono">{{ $c.platform.kicker }}</p>
+    <div class="split">
+      <h2>{{ $c.platform.title }}</h2>
+      <div>
+        <p class="lead">{{ $c.platform.lead }}</p>
+        <div class="actions">
+          <a class="link" href="{{ $c.platform.repo.href }}" target="_blank" rel="noopener">{{ $c.platform.repo.label }} {{ partial "icon.html" "out" }}</a>
+          <a class="link" href="{{ $c.platform.talos.href | relLangURL }}">{{ $c.platform.talos.label }} {{ partial "icon.html" "arrow" }}</a>
+          <span class="soon mono">{{ $c.platform.post }}</span>
+        </div>
+      </div>
+    </div>
+    <div class="cards4">
+      {{- range $c.platform.cards }}
+      <article class="card reveal">
+        <span class="card-icon">{{ partial "icon.html" .icon }}</span>
+        <h3>{{ .title }}</h3>
+        <p>{{ .body }}</p>
+      </article>
+      {{- end }}
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="proyectos" class="section wrap">
+    <p class="kicker mono">{{ $c.projects.kicker }}</p>
+    <h2>{{ $c.projects.title }}</h2>
+
+    {{- with $c.projects.featured }}
+    <article class="featured reveal">
+      <div class="featured-copy">
+        <p class="tag mono">{{ .tag }}</p>
+        <h3>{{ .title }}</h3>
+        <p>{{ .body }}</p>
+        <div class="actions">
+          <a class="btn btn-fixed" href="{{ .link.href }}" target="_blank" rel="noopener">{{ .link.label }} {{ partial "icon.html" "out" }}</a>
+          {{- with .post }}<a class="btn btn-ghost btn-fixed" href="{{ .href | relLangURL }}">{{ .label }} {{ partial "icon.html" "arrow" }}</a>{{ end }}
+        </div>
+      </div>
+      <div class="featured-art" aria-hidden="true">
+        <div class="kf">
+          <div class="kf-row"><span class="kf-box kf-sso">Dex · SSO</span></div>
+          <div class="kf-row"><span class="kf-box kf-main">Kubeflow</span></div>
+          <div class="kf-row"><span class="kf-box">Kubernetes · Talos</span><span class="kf-box">TrueNAS · NFS</span></div>
+          <div class="kf-row"><span class="kf-box kf-base">Proxmox VE</span></div>
+        </div>
+      </div>
+      <ul class="chips">{{ range .stack }}<li>{{ . }}</li>{{ end }}</ul>
+    </article>
+    {{- end }}
+
+    <div class="grid2">
+      {{- range $c.projects.items }}
+      <article class="card reveal">
+        <h3>{{ .title }}</h3>
+        <p>{{ .body }}</p>
+        <ul class="chips chips-sm">{{ range .stack }}<li>{{ . }}</li>{{ end }}</ul>
+        {{- with .link }}<a class="link" href="{{ .href }}" target="_blank" rel="noopener">{{ .label }} {{ partial "icon.html" "out" }}</a>{{ end }}
+      </article>
+      {{- end }}
+    </div>
+
+    <div class="oss reveal">
+      <h3>{{ $c.projects.oss.title }}</h3>
+      <ul>
+        {{- range $c.projects.oss.items }}
+        <li>
+          <a href="https://github.com/{{ .repo }}" target="_blank" rel="noopener" class="mono">{{ .repo }}</a>
+          <span class="oss-what">{{ .what }}</span>
+          <span class="stars mono" data-repo="{{ .repo }}">{{ partial "icon.html" "star" }}<b>{{ .stars }}</b></span>
+        </li>
+        {{- end }}
+      </ul>
+    </div>
+
+  </section>
+
+  <!-- STACK -->
+  <section id="stack" class="section wrap">
+    <p class="kicker mono">{{ $c.stack.kicker }}</p>
+    <h2>{{ $c.stack.title }}</h2>
+    <div class="stack">
+      {{- range $c.stack.groups }}
+      <div class="stack-group stack-{{ .state }} reveal">
+        <p class="mono stack-name">{{ .name }}</p>
+        <ul class="chips">{{ range .items }}<li>{{ . }}</li>{{ end }}</ul>
+      </div>
+      {{- end }}
+    </div>
+
+    <div class="roadmap reveal">
+      <h3>{{ $c.stack.roadmap.title }}</h3>
+      <ol>
+        {{- range $c.stack.roadmap.steps }}
+        <li class="step step-{{ .state }}">
+          <span class="step-dot">{{ if eq .state "done" }}{{ partial "icon.html" "check" }}{{ end }}</span>
+          <span class="step-note mono">{{ .note }}</span>
+          <strong>{{ .name }}</strong>
+          <span class="step-org">{{ .org }}</span>
+        </li>
+        {{- end }}
+      </ol>
+    </div>
+  </section>
+
+  <!-- JOURNEY -->
+  <section id="trayectoria" class="section wrap">
+    <p class="kicker mono">{{ $c.journey.kicker }}</p>
+    <h2>{{ $c.journey.title }}</h2>
+    <div class="timeline">
+      {{- range $c.journey.items }}
+      <article class="tl reveal">
+        <p class="tl-when mono">{{ .when }}</p>
+        <div>
+          <h3>{{ .role }} <span class="tl-org">· {{ .org }}</span></h3>
+          <p>{{ .body }}</p>
+        </div>
+      </article>
+      {{- end }}
+    </div>
+  </section>
+
+  <!-- BLOG -->
+  {{- with where (where site.RegularPages "Section" "blog") "Draft" false }}
+  <section id="blog" class="section wrap">
+    <div class="split split-head">
+      <div>
+        <p class="kicker mono">{{ $c.blog.kicker }}</p>
+        <h2>{{ $c.blog.title }}</h2>
+      </div>
+      <a class="link" href="{{ "blog/" | relLangURL }}">{{ $c.blog.all }} {{ partial "icon.html" "arrow" }}</a>
+    </div>
+    {{ partial "post-list.html" (dict "pages" (first 3 .ByDate.Reverse) "c" $c) }}
+  </section>
+  {{- end }}
+
+  <!-- CONTACT -->
+  <section id="contacto" class="section wrap">
+    <div class="cta reveal">
+      <p class="kicker mono">{{ $c.contact.kicker }}</p>
+      <h2>{{ $c.contact.title }}</h2>
+      <p class="lead">{{ $c.contact.lead }}</p>
+      <div class="actions">
+        <a class="btn" href="mailto:{{ $c.contact.email }}">{{ partial "icon.html" "mail" }} {{ $c.contact.email }}</a>
+        <a class="btn btn-ghost" href="{{ $c.hero.cv.href }}" target="_blank" rel="noopener">{{ $c.hero.cv.label }} {{ partial "icon.html" "doc" }}</a>
+        {{- range $c.contact.links }}
+        <a class="btn btn-ghost" href="{{ .href }}" target="_blank" rel="noopener">{{ .label }} {{ partial "icon.html" "out" }}</a>
+        {{- end }}
+      </div>
+    </div>
+  </section>
+</main>
+
+{{ partial "footer.html" . }}
+{{ end }}

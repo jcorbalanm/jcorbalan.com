@@ -1,0 +1,33 @@
+{{ define "main" }}
+{{- $c := index hugo.Data.content site.Language.Lang -}}
+{{ partial "header.html" . }}
+<main>
+  <article class="post wrap">
+    <a class="back mono" href="{{ .Parent.RelPermalink }}">← {{ $c.blog.back }}</a>
+    <header class="post-head">
+      <p class="post-info mono">
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time>
+        <span>·</span><span>{{ .ReadingTime }} min</span>
+      </p>
+      <h1>{{ .Title }}</h1>
+      {{- with .Params.tags }}<ul class="chips chips-sm">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
+    </header>
+    <div class="post-layout">
+      <div class="prose">
+        {{ .Content }}
+      </div>
+      {{- if gt (len .Fragments.Headings) 0 }}
+      <aside class="toc">
+        <p class="mono">{{ $c.blog.toc }}</p>
+        {{ .TableOfContents }}
+      </aside>
+      {{- end }}
+    </div>
+    <footer class="post-foot">
+      <p>{{ $c.blog.cta }}</p>
+      <a class="btn" href="{{ "" | relLangURL }}{{ $c.nav.cta.href }}">{{ $c.nav.cta.label }} {{ partial "icon.html" "arrow" }}</a>
+    </footer>
+  </article>
+</main>
+{{ partial "footer.html" . }}
+{{ end }}

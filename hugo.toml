@@ -1,0 +1,17 @@
+baseURL = "https://jcorbalan.com/"
+title = "Julio Corbalán"
+defaultContentLanguage = "es"
+defaultContentLanguageInSubdir = false
+disableKinds = ["taxonomy", "term", "RSS"]
+enableRobotsTXT = true
+
+[languages]
+  [languages.es]
+    label = "ES"
+    weight = 1
+  [languages.en]
+    label = "EN"
+    weight = 2
+
+[markup.goldmark.renderer]
+  unsafe = true

@@ -1,0 +1,54 @@
+// Sticky nav background once the page scrolls
+const nav = document.querySelector("[data-nav]");
+const onScroll = () => nav.classList.toggle("scrolled", window.scrollY > 8);
+onScroll();
+window.addEventListener("scroll", onScroll, { passive: true });
+
+// Reveal on scroll
+const io = new IntersectionObserver((entries) => {
+  for (const e of entries) {
+    if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+  }
+}, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+
+
+// Live GitHub stars (falls back to the static number in the HTML)
+document.querySelectorAll("[data-repo]").forEach(async (el) => {
+  const key = "stars:" + el.dataset.repo;
+  const cached = JSON.parse(sessionStorage.getItem(key) || "null");
+  const paint = (n) => { if (Number.isFinite(n)) el.querySelector("b").textContent = n; };
+  if (cached) return paint(cached);
+  try {
+    const r = await fetch("https://api.github.com/repos/" + el.dataset.repo);
+    if (!r.ok) return;
+    const n = (await r.json()).stargazers_count;
+    sessionStorage.setItem(key, JSON.stringify(n));
+    paint(n);
+  } catch (_) { /* offline or rate-limited */ }
+});
+
+// Switching language keeps you on the same section (ids are shared by ES/EN)
+document.querySelectorAll("[data-lang-switch]").forEach((a) => {
+  a.addEventListener("click", () => {
+    const line = 120;
+    let current = "";
+    document.querySelectorAll("main section[id]").forEach((s) => {
+      if (s.getBoundingClientRect().top <= line) current = s.id;
+    });
+    if (current && window.scrollY > 200) a.hash = current;
+  });
+});
+
+// Highlight the current section in a post's table of contents
+const tocLinks = [...document.querySelectorAll(".toc a")];
+if (tocLinks.length) {
+  const heads = tocLinks.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1)))).filter(Boolean);
+  const mark = () => {
+    let i = 0;
+    heads.forEach((h, k) => { if (h.getBoundingClientRect().top < 140) i = k; });
+    tocLinks.forEach((a, k) => a.classList.toggle("on", k === i));
+  };
+  mark();
+  window.addEventListener("scroll", mark, { passive: true });
+}
