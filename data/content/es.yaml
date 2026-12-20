@@ -16,7 +16,7 @@ hero:
   eyebrow: "Platform · DevOps · SRE — Barcelona"
   title_a: "Julio"
   title_b: "Corbalán"
-  lead: "Soy ingeniero informático. Hoy desarrollo backend en Minsait; antes administré servidores en turnos 24/7 en Aena. En casa opero mi propia plataforma: Kubernetes en alta disponibilidad con Talos Linux sobre Proxmox. Linux es mi sistema de escritorio desde hace más de 6 años y lo administro en servidores desde 2023."
+  lead: "Soy ingeniero informático y he administrado servidores en turnos 24/7 en Aena. En casa opero mi propia plataforma: Kubernetes en alta disponibilidad con Talos Linux sobre Proxmox. Linux es mi sistema de escritorio desde hace más de 6 años y lo administro en servidores desde 2023."
   email: { label: "Escríbeme" }
   cv: { label: "CV (PDF)", href: "/Julio_Corbalán_Moreno_CV_ES.pdf" }
   card:
@@ -27,11 +27,11 @@ journey:
   kicker: "01 · Trayectoria"
   title: "De dónde vengo."
   items:
-    - when: "2025 — actualidad"
-      role: "Desarrollador backend · Java / Spring Boot"
+    - when: "2025 — 2026"
+      role: "Ingeniero informático"
       org: "Minsait"
       points:
-        - "Desarrollo backend en Java y Spring Boot dentro de un equipo con metodología ágil."
+        - "Proyectos para clientes dentro de un equipo con metodología ágil."
     - when: "2023 — 2025"
       role: "Técnico de Soporte N1 · Sistemas e Infraestructura"
       org: "Aena"
@@ -130,7 +130,7 @@ stack:
     title: "Ruta de certificación"
     steps:
       - { name: "Introduction to Linux (LFS101)", org: "Linux Foundation", state: "done", note: "Completado · 21/08/2025" }
-      - { name: "CKA — Certified Kubernetes Administrator", org: "CNCF", state: "now", note: "En preparación · examen en dic. 2026" }
+      - { name: "CKA — Certified Kubernetes Administrator", org: "CNCF", state: "now", note: "En preparación" }
       - { name: "Terraform Associate", org: "HashiCorp", state: "next", note: "Siguiente" }
       - { name: "AWS Solutions Architect Associate", org: "AWS", state: "next", note: "Después" }
 

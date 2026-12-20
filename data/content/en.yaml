@@ -16,7 +16,7 @@ hero:
   eyebrow: "Platform · DevOps · SRE — Barcelona"
   title_a: "Julio"
   title_b: "Corbalán"
-  lead: "I'm a computer engineer. Today I build backends at Minsait; before that I administered servers on 24/7 shifts at Aena. At home I run my own platform: highly available Kubernetes on Talos Linux over Proxmox. Linux has been my desktop OS for 6+ years, and I've run it on servers since 2023."
+  lead: "I'm a computer engineer, and I've administered servers on 24/7 shifts at Aena. At home I run my own platform: highly available Kubernetes on Talos Linux over Proxmox. Linux has been my desktop OS for 6+ years, and I've run it on servers since 2023."
   email: { label: "Email me" }
   cv: { label: "CV (PDF)", href: "/Julio_Corbalán_Moreno_CV_EN.pdf" }
   card:
@@ -27,11 +27,11 @@ journey:
   kicker: "01 · Journey"
   title: "Where I come from."
   items:
-    - when: "2025 — present"
-      role: "Backend developer · Java / Spring Boot"
+    - when: "2025 — 2026"
+      role: "Computer engineer"
       org: "Minsait"
       points:
-        - "Backend development in Java and Spring Boot within an agile team."
+        - "Client projects within an agile team."
     - when: "2023 — 2025"
       role: "Level 1 Technical Support · Systems & Infrastructure"
       org: "Aena"
@@ -130,7 +130,7 @@ stack:
     title: "Certification path"
     steps:
       - { name: "Introduction to Linux (LFS101)", org: "Linux Foundation", state: "done", note: "Completed · 2025-08-21" }
-      - { name: "CKA — Certified Kubernetes Administrator", org: "CNCF", state: "now", note: "In progress · exam Dec 2026" }
+      - { name: "CKA — Certified Kubernetes Administrator", org: "CNCF", state: "now", note: "In progress" }
       - { name: "Terraform Associate", org: "HashiCorp", state: "next", note: "Next" }
       - { name: "AWS Solutions Architect Associate", org: "AWS", state: "next", note: "After that" }
 
