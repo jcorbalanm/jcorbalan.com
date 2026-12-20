@@ -13,6 +13,18 @@ const io = new IntersectionObserver((entries) => {
 document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
 document.documentElement.classList.add("reveal-observing");
 
+const themeColor = document.querySelector('meta[name="theme-color"]');
+const paintThemeColor = () => {
+  themeColor.content = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim();
+};
+paintThemeColor();
+document.querySelector("[data-theme-toggle]").addEventListener("click", () => {
+  const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+  document.documentElement.dataset.theme = next;
+  try { localStorage.setItem("theme", next); } catch (_) {}
+  paintThemeColor();
+});
+
 // Live GitHub stars (falls back to the static number in the HTML)
 const bestEffortSessionStorage = {
   get(k) { try { return JSON.parse(sessionStorage.getItem(k)); } catch (_) { return null; } },

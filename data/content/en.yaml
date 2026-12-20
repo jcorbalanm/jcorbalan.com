@@ -1,78 +1,89 @@
 meta:
-  title: "Julio Corbalán — Platform & DevOps Engineer · Kubernetes"
-  description: "Platform engineer in Barcelona. HA Kubernetes on Talos Linux over Proxmox, Kubeflow, declarative NixOS with Nix flakes and CI on GitHub Actions."
+  title: "Julio Corbalán — Platform & DevOps Engineer"
+  description: "Computer engineer in Barcelona. HA Kubernetes on Talos Linux over Proxmox, Kubeflow, declarative NixOS with Nix flakes and CI on GitHub Actions."
 
 nav:
   links:
-    - { label: "Platform", href: "#plataforma" }
+    - { label: "Journey", href: "#trayectoria" }
     - { label: "Projects", href: "#proyectos" }
     - { label: "Stack", href: "#stack" }
-    - { label: "Journey", href: "#trayectoria" }
     - { label: "Blog", href: "blog/" }
   cta: { label: "Let's talk", href: "#contacto" }
+  theme: "Switch between light and dark theme"
 
 hero:
   status: "Currently studying for the CKA"
   eyebrow: "Platform · DevOps · SRE — Barcelona"
-  title_a: "Kubernetes,"
-  title_b: "from metal to pod."
-  lead: "I'm Julio, a computer engineer. I don't stop at tutorials: I design, build and run my own platform —a Proxmox cluster, highly available Kubernetes on Talos Linux, 20+ services behind Traefik— and I rely on it every day. Linux has been my desktop OS for 6+ years, and I've run it on servers since 2023. I want to do exactly that on a platform team."
-  primary: { label: "See the platform", href: "#plataforma" }
-  secondary: { label: "GitHub", href: "https://github.com/jcorbalanm" }
+  title_a: "Julio"
+  title_b: "Corbalán"
+  lead: "I'm a computer engineer. Today I build backends at Minsait; before that I administered servers on 24/7 shifts at Aena. At home I run my own platform: highly available Kubernetes on Talos Linux over Proxmox. Linux has been my desktop OS for 6+ years, and I've run it on servers since 2023."
+  email: { label: "Email me" }
   cv: { label: "CV (PDF)", href: "/Julio_Corbalán_Moreno_CV_EN.pdf" }
-  facts:
-    - { value: "7", label: "Kubernetes nodes: 3 control-plane, 2 worker, 2 storage" }
-    - { value: "20+", label: "Docker services behind Traefik" }
-    - { value: "100–150", label: "servers administered at Aena" }
-    - { value: "24/7", label: "12-hour day and night shifts" }
+  card:
+    prompt: "~ $ whoami"
+    location: "Barcelona"
 
-topology:
-  title: "homelab · topology"
-  live: "running"
-  layers:
-    - name: "Workloads"
-      items: ["Kubeflow", "20+ services"]
-    - name: "Orchestration"
-      items: ["Kubernetes HA", "Docker · Traefik"]
-    - name: "OS"
-      items: ["Talos Linux", "Debian · Compose"]
-    - name: "Virtualization"
-      items: ["Proxmox VE · cluster"]
-    - name: "Hardware"
-      items: ["HP G4 · i5-8500", "HP G4 · i5-8500T"]
-  rail: "Tailscale"
-
-platform:
-  kicker: "01 · The platform"
-  title: "A homelab run like production."
-  lead: "It's my lab and also the services I use every day: when something breaks, I'm the one fixing it. That's where I learned Kubernetes for real, not on a one-click cluster."
-  repo: { label: "Homelab repo", href: "https://github.com/jcorbalanm/dockerfiles" }
-  talos: { label: "Why Talos Linux", href: "blog/talos-linux/" }
-  post: "In-depth blog post — coming soon"
-  cards:
-    - icon: "server"
-      title: "My own bare metal"
-      body: "Two HP ProDesk / EliteDesk G4 (i5-8500 / i5-8500T), 32 GB RAM and 1 TB NVMe, joined in a Proxmox VE cluster."
-    - icon: "k8s"
-      title: "HA Kubernetes on Talos"
-      body: "A highly available cluster on Talos Linux with 3 control-plane, 2 worker and 2 storage nodes. Immutable, minimal and API-managed: no SSH, no configuration drift."
-    - icon: "route"
-      title: "Ingress with Traefik"
-      body: "20+ services with Docker Compose on Debian, published behind Traefik as reverse proxy, with storage on TrueNAS SCALE."
-    - icon: "mesh"
-      title: "Access over Tailscale"
-      body: "A private mesh network to reach everything remotely without exposing ports to the internet."
+journey:
+  kicker: "01 · Journey"
+  title: "Where I come from."
+  items:
+    - when: "2025 — present"
+      role: "Backend developer · Java / Spring Boot"
+      org: "Minsait"
+      points:
+        - "Backend development in Java and Spring Boot within an agile team."
+    - when: "2023 — 2025"
+      role: "Level 1 Technical Support · Systems & Infrastructure"
+      org: "Aena"
+      points:
+        - "Administered 100–150 physical and virtual servers (Windows Server, SUSE Linux) on Hyper-V and VMware."
+        - "24/7 support for 300+ users in 12-hour day and night shifts."
+        - "Proposed and shipped a Docker-based deployment of an open-source application to get around dependency limits on the SUSE servers: the first time the team used containers."
+        - "Monitoring and alarm response, monthly Windows server patching and backup oversight."
+    - when: "2020 — 2026"
+      role: "BSc in Computer Engineering"
+      org: "University of Alicante"
+      points:
+        - "Thesis on Kubeflow on Kubernetes, submitted December 2025 and defended January 2026."
 
 projects:
   kicker: "02 · Projects"
-  title: "Shipped, not promised."
+  title: "What I've built."
   featured:
-    tag: "Bachelor's thesis · defended January 2026"
-    title: "Kubeflow on Kubernetes for Deep Learning"
-    body: "A self-hosted ML platform: Kubeflow deployed on Kubernetes with Talos Linux on Proxmox, shared NFS storage from TrueNAS and single sign-on with Dex."
-    stack: ["Kubeflow", "Kubernetes", "Talos Linux", "Proxmox", "TrueNAS · NFS", "Dex · SSO"]
-    link: { label: "Read the thesis (PDF, Spanish)", href: "/memoria-tfg.pdf" }
-    post: { label: "How I built it", href: "blog/tfg/" }
+    - topology:
+        title: "thesis · topology"
+        live: "defended"
+        layers:
+          - { name: "Workloads", items: ["Kubeflow", "Dex · SSO"] }
+          - { name: "Orchestration", items: ["Kubernetes"] }
+          - { name: "OS", items: ["Talos Linux"] }
+          - { name: "Virtualization", items: ["Proxmox VE · GPU passthrough"] }
+          - { name: "Hardware", items: ["i9-13900KF · 2× RTX 4090 · 64 GB"] }
+        rail: "TrueNAS · NFS"
+      tag: "Bachelor's thesis · defended January 2026"
+      title: "Kubeflow on Kubernetes for Deep Learning"
+      body: "A self-hosted ML platform so several researchers can train models on a machine with two RTX 4090s: Kubeflow on Kubernetes with Talos Linux on Proxmox, shared NFS storage from TrueNAS and single sign-on with Dex."
+      stack: ["Kubeflow", "Kubernetes", "Talos Linux", "Proxmox", "TrueNAS · NFS", "Dex · SSO"]
+      links:
+        - { label: "Read the thesis (PDF, Spanish)", href: "/memoria-tfg.pdf" }
+        - { label: "How I built it", href: "blog/tfg/" }
+    - topology:
+        title: "homelab · topology"
+        live: "running"
+        layers:
+          - { name: "Workloads", items: ["20+ services"] }
+          - { name: "Orchestration", items: ["Kubernetes HA", "Docker · Traefik"] }
+          - { name: "OS", items: ["Talos Linux", "Debian · Compose"] }
+          - { name: "Virtualization", items: ["Proxmox VE · cluster"] }
+          - { name: "Hardware", items: ["HP G4 · i5-8500", "HP G4 · i5-8500T"] }
+        rail: "Tailscale"
+      tag: "Personal project · in daily use"
+      title: "My homelab: HA Kubernetes on Proxmox"
+      body: "Two HP G4 machines (i5-8500 and i5-8500T), each with 32 GB RAM and 1 TB NVMe, joined in a Proxmox VE cluster. On top, highly available Kubernetes on Talos Linux, with 3 control-plane, 2 worker and 2 storage nodes, and 20+ Docker Compose services behind Traefik. Storage on TrueNAS SCALE and remote access over Tailscale, with no ports exposed. It's my lab and also the services I use every day: when something breaks, I'm the one fixing it."
+      stack: ["Proxmox VE", "Talos Linux", "Kubernetes", "Docker", "Traefik", "TrueNAS", "Tailscale"]
+      links:
+        - { label: "Homelab repo", href: "https://github.com/jcorbalanm/dockerfiles" }
+        - { label: "Why Talos Linux", href: "blog/talos-linux/" }
   items:
     - title: "Two machines that update themselves"
       body: "Laptop and desktop defined in a single NixOS + Home Manager flake. Every Monday, GitHub Actions bumps the dependencies and builds both hosts: if they build, it merges itself; if something breaks, it opens a PR for review. Every Saturday, the machines pull their config from the repo and upgrade themselves."
@@ -82,6 +93,10 @@ projects:
       body: "A TRMNL plugin that polls the GitHub API and shows a repo's last 100 GitHub Actions runs: counts by status (completed, queued, in progress, action required…) and the most recent ones."
       stack: ["GitHub Actions", "GitHub API", "Liquid", "TRMNL"]
       link: { label: "trmnl-github-workflows", href: "https://github.com/jcorbalanm/trmnl-github-workflows" }
+    - title: "Notion on Linux, always up to date"
+      body: "A maintained fork of kidonng/notion-appimage, which had stalled. GitHub Actions builds the latest Notion release every day, verifies the AppImage before publishing it and fails the build if any patch no longer applies."
+      stack: ["GitHub Actions", "Electron", "electron-builder", "AppImage", "Bash"]
+      link: { label: "notion-appimage", href: "https://github.com/jcorbalanm/notion-appimage" }
   oss:
     title: "Open source contributions"
     items:
@@ -99,15 +114,18 @@ stack:
   kicker: "03 · Stack"
   title: "What I work with."
   groups:
-    - name: "In use"
+    - name: "Infrastructure"
       state: "on"
-      items: ["Kubernetes", "Talos Linux", "Proxmox VE", "Docker", "Traefik", "Linux", "NixOS", "GitHub Actions", "Tailscale", "TrueNAS", "Kubeflow", "Git"]
-    - name: "Up next"
-      state: "next"
-      items: ["Terraform", "Ansible", "AWS"]
+      items: ["Kubernetes", "Talos Linux", "Proxmox VE", "Docker", "Traefik", "TrueNAS", "Tailscale", "Kubeflow"]
+    - name: "Systems & automation"
+      state: "on"
+      items: ["NixOS", "Nix flakes", "Home Manager", "Linux", "GitHub Actions", "Git", "Windows Server", "Hyper-V", "VMware"]
     - name: "Backend"
       state: "off"
       items: ["Java", "Spring Boot", "Angular", "PostgreSQL"]
+    - name: "Up next"
+      state: "next"
+      items: ["Terraform", "Ansible", "AWS"]
   roadmap:
     title: "Certification path"
     steps:
@@ -116,25 +134,8 @@ stack:
       - { name: "Terraform Associate", org: "HashiCorp", state: "next", note: "Next" }
       - { name: "AWS Solutions Architect Associate", org: "AWS", state: "next", note: "After that" }
 
-journey:
-  kicker: "04 · Journey"
-  title: "Where I come from."
-  items:
-    - when: "2023 — 2025"
-      role: "Level 1 Technical Support · Systems & Infrastructure"
-      org: "Aena"
-      body: "Administered 100-150 physical and virtual servers (Windows Server, SUSE Linux) across Hyper-V and VMware, with 24/7 support in 12-hour shifts for 300+ users. I proposed and shipped a Docker-based deployment of an open-source application to get around dependency limits on the corporate SUSE servers: the first time the team used containers. Also system monitoring and alarm response, monthly Windows server patching and backup oversight."
-    - when: "2025 — present"
-      role: "Backend developer · Java / Spring Boot"
-      org: "Minsait"
-      body: "Backend development in Java and Spring Boot within an agile team."
-    - when: "2020 — 2026"
-      role: "BSc in Computer Engineering"
-      org: "University of Alicante"
-      body: "Thesis on Kubeflow on Kubernetes, submitted December 2025 and defended January 2026."
-
 blog:
-  kicker: "05 · Blog"
+  kicker: "04 · Blog"
   title: "What I learn, written down."
   all: "All posts"
   kicker_page: "Blog"
@@ -142,7 +143,7 @@ blog:
   lead: "What I learn building and breaking infrastructure: Kubernetes, Talos Linux, Proxmox and my homelab."
   back: "Blog"
   toc: "On this page"
-  cta: "Like how I work? Let's talk."
+  cta: "Want to talk about this post? Email me."
 
 notfound:
   kicker: "404"
@@ -152,14 +153,14 @@ notfound:
   blog: "Read the blog"
 
 contact:
-  kicker: "06 · Contact"
-  title: "Does your platform team need someone who already runs Kubernetes for fun?"
-  lead: "I'm looking for a DevOps / Platform / SRE role in Barcelona."
+  kicker: "05 · Contact"
+  title: "I'm looking for a Platform, DevOps or SRE role in Barcelona."
+  lead: "If your team is hiring, or you want to talk about anything here, email me."
   email: "jcorbalan@mailbox.org"
   links:
     - { label: "LinkedIn", href: "https://www.linkedin.com/in/jcorbalanm/" }
     - { label: "GitHub", href: "https://github.com/jcorbalanm" }
 
 footer:
-  built: "Handmade with Hugo."
+  built: "Made with Claude and Hugo."
   source: { label: "Source", href: "https://github.com/jcorbalanm/jcorbalan.com" }

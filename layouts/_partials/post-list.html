@@ -1,4 +1,3 @@
-{{- /* Context: dict "pages" <Pages> "c" <content data> */ -}}
 <ul class="posts">
   {{- range .pages }}
   <li class="reveal">
@@ -6,7 +5,7 @@
       <time class="mono" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_medium" }}</time>
       <span class="post-main">
         <strong>{{ .Title }}</strong>
-        <span class="post-sum">{{ .Summary | plainify | htmlUnescape | truncate 170 }}</span>
+        <span class="post-sum">{{ .Description }}</span>
       </span>
       <span class="post-meta mono">{{ .ReadingTime }} min {{ partial "icon.html" "arrow" }}</span>
     </a>

@@ -4,102 +4,76 @@
 {{ partial "header.html" . }}
 
 <main>
-  <!-- HERO -->
   <section class="hero wrap">
     <div class="hero-copy">
       <p class="pill"><span class="dot"></span>{{ $c.hero.status }}</p>
       <p class="eyebrow">{{ $c.hero.eyebrow }}</p>
-      <h1>{{ $c.hero.title_a }}<br><span class="grad">{{ $c.hero.title_b }}</span></h1>
+      <h1>{{ $c.hero.title_a }} <span class="grad">{{ $c.hero.title_b }}</span></h1>
       <p class="lead">{{ $c.hero.lead }}</p>
       <div class="actions">
-        <a class="btn" href="{{ $c.hero.primary.href }}">{{ $c.hero.primary.label }} {{ partial "icon.html" "arrow" }}</a>
-        <a class="btn btn-ghost" href="{{ $c.hero.secondary.href }}" target="_blank" rel="noopener">{{ $c.hero.secondary.label }} {{ partial "icon.html" "out" }}</a>
-        <a class="btn btn-ghost" href="{{ $c.hero.cv.href }}" target="_blank" rel="noopener">{{ $c.hero.cv.label }} {{ partial "icon.html" "doc" }}</a>
+        <a class="btn" href="mailto:{{ $c.contact.email }}">{{ partial "icon.html" "mail" }} {{ $c.hero.email.label }}</a>
+        <a class="btn btn-ghost" href="{{ $c.hero.cv.href }}" target="_blank" rel="noopener">{{ partial "icon.html" "doc" }} {{ $c.hero.cv.label }}</a>
       </div>
     </div>
 
-    <div class="topo reveal" aria-label="{{ $c.topology.title }}">
-      <div class="topo-head">
+    <aside class="me window reveal">
+      <div class="window-head">
         <span class="lights"><i></i><i></i><i></i></span>
-        <span class="mono">{{ $c.topology.title }}</span>
-        <span class="topo-live"><span class="dot"></span>{{ $c.topology.live }}</span>
+        <span class="mono">{{ $c.hero.card.prompt }}</span>
+        <span class="window-badge"><span class="dot"></span>{{ $c.hero.card.location }}</span>
       </div>
-      <div class="topo-body">
-        <div class="topo-stack">
-          {{- range $i, $l := $c.topology.layers }}
-          <div class="layer" style="--i: {{ $i }}">
-            <span class="layer-name mono">{{ $l.name }}</span>
-            <div class="layer-items">
-              {{- range $l.items }}<span class="node">{{ . }}</span>{{ end }}
-            </div>
-          </div>
-          {{- end }}
-        </div>
-        <div class="topo-rail"><span class="mono">{{ $c.topology.rail }}</span></div>
+      <div class="me-photo">
+        {{- $photo := (resources.Get "img/julio.png").Process "resize 800x webp q85" }}
+        <img src="{{ $photo.RelPermalink }}" width="{{ $photo.Width }}" height="{{ $photo.Height }}" alt="{{ site.Title }}">
       </div>
-    </div>
+    </aside>
   </section>
 
-  <section class="facts wrap">
-    {{- range $c.hero.facts }}
-    <div class="fact reveal"><strong>{{ .value }}</strong><span>{{ .label }}</span></div>
-    {{- end }}
-  </section>
-
-  <!-- PLATFORM -->
-  <section id="plataforma" class="section wrap">
-    <p class="kicker mono">{{ $c.platform.kicker }}</p>
-    <div class="split">
-      <h2>{{ $c.platform.title }}</h2>
-      <div>
-        <p class="lead">{{ $c.platform.lead }}</p>
-        <div class="actions">
-          <a class="link" href="{{ $c.platform.repo.href }}" target="_blank" rel="noopener">{{ $c.platform.repo.label }} {{ partial "icon.html" "out" }}</a>
-          <a class="link" href="{{ $c.platform.talos.href | relLangURL }}">{{ $c.platform.talos.label }} {{ partial "icon.html" "arrow" }}</a>
-          <span class="soon mono">{{ $c.platform.post }}</span>
+  <section id="trayectoria" class="section wrap">
+    <p class="kicker mono">{{ $c.journey.kicker }}</p>
+    <h2>{{ $c.journey.title }}</h2>
+    <div class="timeline">
+      {{- range $c.journey.items }}
+      <article class="tl reveal">
+        <p class="tl-when mono">{{ .when }}</p>
+        <div>
+          <h3>{{ .role }} <span class="tl-org">· {{ .org }}</span></h3>
+          <ul class="tl-points">
+            {{- range .points }}
+            <li>{{ . }}</li>
+            {{- end }}
+          </ul>
         </div>
-      </div>
-    </div>
-    <div class="cards4">
-      {{- range $c.platform.cards }}
-      <article class="card reveal">
-        <span class="card-icon">{{ partial "icon.html" .icon }}</span>
-        <h3>{{ .title }}</h3>
-        <p>{{ .body }}</p>
       </article>
       {{- end }}
     </div>
   </section>
 
-  <!-- PROJECTS -->
   <section id="proyectos" class="section wrap">
     <p class="kicker mono">{{ $c.projects.kicker }}</p>
     <h2>{{ $c.projects.title }}</h2>
 
-    {{- with $c.projects.featured }}
-    <article class="featured reveal">
+    {{- range $n, $_ := $c.projects.featured }}
+    <article class="featured reveal{{ if not (modBool $n 2) }} featured-flip{{ end }}">
       <div class="featured-copy">
         <p class="tag mono">{{ .tag }}</p>
         <h3>{{ .title }}</h3>
         <p>{{ .body }}</p>
         <div class="actions">
-          <a class="btn btn-fixed" href="{{ .link.href }}" target="_blank" rel="noopener">{{ .link.label }} {{ partial "icon.html" "out" }}</a>
-          {{- with .post }}<a class="btn btn-ghost btn-fixed" href="{{ .href | relLangURL }}">{{ .label }} {{ partial "icon.html" "arrow" }}</a>{{ end }}
+          {{- range $i, $l := .links }}
+          {{- $external := or (hasPrefix $l.href "http") (hasPrefix $l.href "/") }}
+          <a class="btn btn-fixed{{ if $i }} btn-ghost{{ end }}" href="{{ if $external }}{{ $l.href }}{{ else }}{{ $l.href | relLangURL }}{{ end }}"{{ if $external }} target="_blank" rel="noopener"{{ end }}>{{ $l.label }} {{ partial "icon.html" (cond $external "out" "arrow") }}</a>
+          {{- end }}
         </div>
       </div>
-      <div class="featured-art" aria-hidden="true">
-        <div class="kf">
-          <div class="kf-row"><span class="kf-box kf-sso">Dex · SSO</span></div>
-          <div class="kf-row"><span class="kf-box kf-main">Kubeflow</span></div>
-          <div class="kf-row"><span class="kf-box">Kubernetes · Talos</span><span class="kf-box">TrueNAS · NFS</span></div>
-          <div class="kf-row"><span class="kf-box kf-base">Proxmox VE</span></div>
-        </div>
+      <div class="featured-art">
+        {{ partial "topology.html" .topology }}
       </div>
       <ul class="chips">{{ range .stack }}<li>{{ . }}</li>{{ end }}</ul>
     </article>
     {{- end }}
 
-    <div class="grid2">
+    <div class="project-grid">
       {{- range $c.projects.items }}
       <article class="card reveal">
         <h3>{{ .title }}</h3>
@@ -122,10 +96,8 @@
         {{- end }}
       </ul>
     </div>
-
   </section>
 
-  <!-- STACK -->
   <section id="stack" class="section wrap">
     <p class="kicker mono">{{ $c.stack.kicker }}</p>
     <h2>{{ $c.stack.title }}</h2>
@@ -153,25 +125,7 @@
     </div>
   </section>
 
-  <!-- JOURNEY -->
-  <section id="trayectoria" class="section wrap">
-    <p class="kicker mono">{{ $c.journey.kicker }}</p>
-    <h2>{{ $c.journey.title }}</h2>
-    <div class="timeline">
-      {{- range $c.journey.items }}
-      <article class="tl reveal">
-        <p class="tl-when mono">{{ .when }}</p>
-        <div>
-          <h3>{{ .role }} <span class="tl-org">· {{ .org }}</span></h3>
-          <p>{{ .body }}</p>
-        </div>
-      </article>
-      {{- end }}
-    </div>
-  </section>
-
-  <!-- BLOG -->
-  {{- with where (where site.RegularPages "Section" "blog") "Draft" false }}
+  {{- with where site.RegularPages "Section" "blog" }}
   <section id="blog" class="section wrap">
     <div class="split split-head">
       <div>
@@ -180,11 +134,10 @@
       </div>
       <a class="link" href="{{ "blog/" | relLangURL }}">{{ $c.blog.all }} {{ partial "icon.html" "arrow" }}</a>
     </div>
-    {{ partial "post-list.html" (dict "pages" (first 3 .ByDate.Reverse) "c" $c) }}
+    {{ partial "post-list.html" (dict "pages" (first 3 .ByDate.Reverse)) }}
   </section>
   {{- end }}
 
-  <!-- CONTACT -->
   <section id="contacto" class="section wrap">
     <div class="cta reveal">
       <p class="kicker mono">{{ $c.contact.kicker }}</p>
@@ -192,7 +145,7 @@
       <p class="lead">{{ $c.contact.lead }}</p>
       <div class="actions">
         <a class="btn" href="mailto:{{ $c.contact.email }}">{{ partial "icon.html" "mail" }} {{ $c.contact.email }}</a>
-        <a class="btn btn-ghost" href="{{ $c.hero.cv.href }}" target="_blank" rel="noopener">{{ $c.hero.cv.label }} {{ partial "icon.html" "doc" }}</a>
+        <a class="btn btn-ghost" href="{{ $c.hero.cv.href }}" target="_blank" rel="noopener">{{ partial "icon.html" "doc" }} {{ $c.hero.cv.label }}</a>
         {{- range $c.contact.links }}
         <a class="btn btn-ghost" href="{{ .href }}" target="_blank" rel="noopener">{{ .label }} {{ partial "icon.html" "out" }}</a>
         {{- end }}

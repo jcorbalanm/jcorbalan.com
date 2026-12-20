@@ -1,0 +1,20 @@
+<div class="topo window" aria-label="{{ .title }}">
+  <div class="window-head">
+    <span class="lights"><i></i><i></i><i></i></span>
+    <span class="mono">{{ .title }}</span>
+    <span class="window-badge"><span class="dot"></span>{{ .live }}</span>
+  </div>
+  <div class="topo-body">
+    <div class="topo-stack">
+      {{- range $i, $l := .layers }}
+      <div class="layer" style="--i: {{ $i }}">
+        <span class="layer-name mono">{{ $l.name }}</span>
+        <div class="layer-items">
+          {{- range $l.items }}<span class="node">{{ . }}</span>{{ end }}
+        </div>
+      </div>
+      {{- end }}
+    </div>
+    <div class="topo-rail"><span class="mono">{{ .rail }}</span></div>
+  </div>
+</div>

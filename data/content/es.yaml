@@ -1,78 +1,89 @@
 meta:
-  title: "Julio Corbalán — Platform & DevOps Engineer · Kubernetes"
-  description: "Ingeniero de plataforma en Barcelona. Kubernetes HA con Talos Linux sobre Proxmox, Kubeflow, NixOS declarativo con Nix flakes y CI en GitHub Actions."
+  title: "Julio Corbalán — Platform & DevOps Engineer"
+  description: "Ingeniero informático en Barcelona. Kubernetes HA con Talos Linux sobre Proxmox, Kubeflow, NixOS declarativo con Nix flakes y CI en GitHub Actions."
 
 nav:
   links:
-    - { label: "Plataforma", href: "#plataforma" }
+    - { label: "Trayectoria", href: "#trayectoria" }
     - { label: "Proyectos", href: "#proyectos" }
     - { label: "Stack", href: "#stack" }
-    - { label: "Trayectoria", href: "#trayectoria" }
     - { label: "Blog", href: "blog/" }
   cta: { label: "Hablemos", href: "#contacto" }
+  theme: "Cambiar entre tema claro y oscuro"
 
 hero:
   status: "Actualmente preparando el CKA"
   eyebrow: "Platform · DevOps · SRE — Barcelona"
-  title_a: "Kubernetes,"
-  title_b: "del hierro al pod."
-  lead: "Soy Julio, ingeniero informático. No me quedo en los tutoriales: diseño, monto y opero mi propia plataforma —clúster Proxmox, Kubernetes en alta disponibilidad con Talos Linux, más de 20 servicios detrás de Traefik— y la uso a diario. Linux es mi sistema de escritorio desde hace más de 6 años y lo administro en servidores desde 2023. Quiero hacer eso mismo en un equipo de plataforma."
-  primary: { label: "Ver la plataforma", href: "#plataforma" }
-  secondary: { label: "GitHub", href: "https://github.com/jcorbalanm" }
+  title_a: "Julio"
+  title_b: "Corbalán"
+  lead: "Soy ingeniero informático. Hoy desarrollo backend en Minsait; antes administré servidores en turnos 24/7 en Aena. En casa opero mi propia plataforma: Kubernetes en alta disponibilidad con Talos Linux sobre Proxmox. Linux es mi sistema de escritorio desde hace más de 6 años y lo administro en servidores desde 2023."
+  email: { label: "Escríbeme" }
   cv: { label: "CV (PDF)", href: "/Julio_Corbalán_Moreno_CV_ES.pdf" }
-  facts:
-    - { value: "7", label: "nodos Kubernetes: 3 control-plane, 2 worker, 2 almacenamiento" }
-    - { value: "20+", label: "servicios en Docker detrás de Traefik" }
-    - { value: "100–150", label: "servidores administrados en Aena" }
-    - { value: "24/7", label: "turnos de 12 h, de día y de noche" }
+  card:
+    prompt: "~ $ whoami"
+    location: "Barcelona"
 
-topology:
-  title: "homelab · topología"
-  live: "en marcha"
-  layers:
-    - name: "Cargas"
-      items: ["Kubeflow", "20+ servicios"]
-    - name: "Orquestación"
-      items: ["Kubernetes HA", "Docker · Traefik"]
-    - name: "Sistema"
-      items: ["Talos Linux", "Debian · Compose"]
-    - name: "Virtualización"
-      items: ["Proxmox VE · clúster"]
-    - name: "Hardware"
-      items: ["HP G4 · i5-8500", "HP G4 · i5-8500T"]
-  rail: "Tailscale"
-
-platform:
-  kicker: "01 · La plataforma"
-  title: "Un homelab que se opera como producción."
-  lead: "Es mi laboratorio y también mis servicios de diario: si algo se rompe, lo arreglo yo. Ahí es donde he aprendido Kubernetes de verdad, no en un clúster de un clic."
-  repo: { label: "Repo del homelab", href: "https://github.com/jcorbalanm/dockerfiles" }
-  talos: { label: "Por qué Talos Linux", href: "blog/talos-linux/" }
-  post: "Post detallado en el blog — en camino"
-  cards:
-    - icon: "server"
-      title: "Bare metal propio"
-      body: "Dos HP ProDesk / EliteDesk G4 (i5-8500 / i5-8500T), 32 GB de RAM y 1 TB NVMe, unidos en un clúster Proxmox VE."
-    - icon: "k8s"
-      title: "Kubernetes HA con Talos"
-      body: "Clúster de alta disponibilidad sobre Talos Linux con 3 nodos control-plane, 2 worker y 2 de almacenamiento. Sistema inmutable, mínimo y gestionado por API: sin SSH, sin deriva de configuración."
-    - icon: "route"
-      title: "Ingress con Traefik"
-      body: "Más de 20 servicios con Docker Compose sobre Debian, publicados detrás de Traefik como reverse proxy y con almacenamiento en TrueNAS SCALE."
-    - icon: "mesh"
-      title: "Acceso por Tailscale"
-      body: "Red privada en malla para llegar a todo desde fuera sin abrir puertos al mundo."
+journey:
+  kicker: "01 · Trayectoria"
+  title: "De dónde vengo."
+  items:
+    - when: "2025 — actualidad"
+      role: "Desarrollador backend · Java / Spring Boot"
+      org: "Minsait"
+      points:
+        - "Desarrollo backend en Java y Spring Boot dentro de un equipo con metodología ágil."
+    - when: "2023 — 2025"
+      role: "Técnico de Soporte N1 · Sistemas e Infraestructura"
+      org: "Aena"
+      points:
+        - "Administración de 100–150 servidores físicos y virtuales (Windows Server, SUSE Linux) sobre Hyper-V y VMware."
+        - "Soporte 24/7 a más de 300 usuarios en turnos de 12 horas, de día y de noche."
+        - "Propuse e implementé el despliegue con Docker de una aplicación open source para salvar las limitaciones de dependencias de los servidores SUSE: fue la primera vez que el equipo usó contenedores."
+        - "Monitorización y respuesta a alarmas, parcheo mensual de servidores Windows y seguimiento de backups."
+    - when: "2020 — 2026"
+      role: "Grado en Ingeniería Informática"
+      org: "Universidad de Alicante"
+      points:
+        - "TFG sobre Kubeflow en Kubernetes, entregado en diciembre de 2025 y defendido en enero de 2026."
 
 projects:
   kicker: "02 · Proyectos"
-  title: "Hechos, no promesas."
+  title: "Lo que he construido."
   featured:
-    tag: "Trabajo Fin de Grado · defendido en enero de 2026"
-    title: "Kubeflow sobre Kubernetes para Deep Learning"
-    body: "Plataforma de ML self-hosted: Kubeflow desplegado sobre Kubernetes con Talos Linux en Proxmox, almacenamiento compartido por NFS desde TrueNAS e inicio de sesión único con Dex."
-    stack: ["Kubeflow", "Kubernetes", "Talos Linux", "Proxmox", "TrueNAS · NFS", "Dex · SSO"]
-    link: { label: "Leer la memoria (PDF)", href: "/memoria-tfg.pdf" }
-    post: { label: "Cómo lo hice", href: "blog/tfg/" }
+    - topology:
+        title: "tfg · topología"
+        live: "defendido"
+        layers:
+          - { name: "Cargas", items: ["Kubeflow", "Dex · SSO"] }
+          - { name: "Orquestación", items: ["Kubernetes"] }
+          - { name: "Sistema", items: ["Talos Linux"] }
+          - { name: "Virtualización", items: ["Proxmox VE · GPU passthrough"] }
+          - { name: "Hardware", items: ["i9-13900KF · 2× RTX 4090 · 64 GB"] }
+        rail: "TrueNAS · NFS"
+      tag: "Trabajo Fin de Grado · defendido en enero de 2026"
+      title: "Kubeflow sobre Kubernetes para Deep Learning"
+      body: "Plataforma de ML self-hosted para que varios investigadores entrenen modelos en una máquina con dos RTX 4090: Kubeflow sobre Kubernetes con Talos Linux en Proxmox, almacenamiento compartido por NFS desde TrueNAS e inicio de sesión único con Dex."
+      stack: ["Kubeflow", "Kubernetes", "Talos Linux", "Proxmox", "TrueNAS · NFS", "Dex · SSO"]
+      links:
+        - { label: "Leer la memoria (PDF)", href: "/memoria-tfg.pdf" }
+        - { label: "Cómo lo hice", href: "blog/tfg/" }
+    - topology:
+        title: "homelab · topología"
+        live: "en marcha"
+        layers:
+          - { name: "Cargas", items: ["20+ servicios"] }
+          - { name: "Orquestación", items: ["Kubernetes HA", "Docker · Traefik"] }
+          - { name: "Sistema", items: ["Talos Linux", "Debian · Compose"] }
+          - { name: "Virtualización", items: ["Proxmox VE · clúster"] }
+          - { name: "Hardware", items: ["HP G4 · i5-8500", "HP G4 · i5-8500T"] }
+        rail: "Tailscale"
+      tag: "Proyecto personal · en uso a diario"
+      title: "Mi homelab: Kubernetes HA sobre Proxmox"
+      body: "Dos HP G4 (i5-8500 e i5-8500T), cada uno con 32 GB de RAM y 1 TB NVMe, unidos en un clúster Proxmox VE. Encima, Kubernetes en alta disponibilidad sobre Talos Linux, con 3 nodos control-plane, 2 worker y 2 de almacenamiento, y más de 20 servicios en Docker Compose detrás de Traefik. Almacenamiento en TrueNAS SCALE y acceso remoto por Tailscale, sin abrir puertos. Es mi laboratorio y también mis servicios de diario: si algo se rompe, lo arreglo yo."
+      stack: ["Proxmox VE", "Talos Linux", "Kubernetes", "Docker", "Traefik", "TrueNAS", "Tailscale"]
+      links:
+        - { label: "Repo del homelab", href: "https://github.com/jcorbalanm/dockerfiles" }
+        - { label: "Por qué Talos Linux", href: "blog/talos-linux/" }
   items:
     - title: "Dos máquinas que se actualizan solas"
       body: "Portátil y sobremesa definidos en un único flake de NixOS + Home Manager. Cada lunes, GitHub Actions actualiza las dependencias y construye ambos hosts: si compilan, se mergea solo; si algo rompe, abre una PR para revisarla. Cada sábado, las máquinas se descargan su configuración del repo y se actualizan solas."
@@ -82,6 +93,10 @@ projects:
       body: "Plugin para TRMNL que consulta la API de GitHub y muestra las últimas 100 ejecuciones de GitHub Actions de un repo: recuento por estado (completadas, en cola, en curso, pendientes de acción…) y las más recientes."
       stack: ["GitHub Actions", "GitHub API", "Liquid", "TRMNL"]
       link: { label: "trmnl-github-workflows", href: "https://github.com/jcorbalanm/trmnl-github-workflows" }
+    - title: "Notion para Linux, al día"
+      body: "Fork mantenido de kidonng/notion-appimage, que se había quedado parado. GitHub Actions compila cada día la última versión de Notion, verifica el AppImage antes de publicarlo y hace fallar el build si algún parche deja de aplicarse."
+      stack: ["GitHub Actions", "Electron", "electron-builder", "AppImage", "Bash"]
+      link: { label: "notion-appimage", href: "https://github.com/jcorbalanm/notion-appimage" }
   oss:
     title: "Contribuciones open source"
     items:
@@ -99,15 +114,18 @@ stack:
   kicker: "03 · Stack"
   title: "Con lo que trabajo."
   groups:
-    - name: "En uso"
+    - name: "Infraestructura"
       state: "on"
-      items: ["Kubernetes", "Talos Linux", "Proxmox VE", "Docker", "Traefik", "Linux", "NixOS", "GitHub Actions", "Tailscale", "TrueNAS", "Kubeflow", "Git"]
-    - name: "Lo siguiente"
-      state: "next"
-      items: ["Terraform", "Ansible", "AWS"]
+      items: ["Kubernetes", "Talos Linux", "Proxmox VE", "Docker", "Traefik", "TrueNAS", "Tailscale", "Kubeflow"]
+    - name: "Sistemas y automatización"
+      state: "on"
+      items: ["NixOS", "Nix flakes", "Home Manager", "Linux", "GitHub Actions", "Git", "Windows Server", "Hyper-V", "VMware"]
     - name: "Backend"
       state: "off"
       items: ["Java", "Spring Boot", "Angular", "PostgreSQL"]
+    - name: "Lo siguiente"
+      state: "next"
+      items: ["Terraform", "Ansible", "AWS"]
   roadmap:
     title: "Ruta de certificación"
     steps:
@@ -116,25 +134,8 @@ stack:
       - { name: "Terraform Associate", org: "HashiCorp", state: "next", note: "Siguiente" }
       - { name: "AWS Solutions Architect Associate", org: "AWS", state: "next", note: "Después" }
 
-journey:
-  kicker: "04 · Trayectoria"
-  title: "De dónde vengo."
-  items:
-    - when: "2023 — 2025"
-      role: "Técnico de Soporte N1 · Sistemas e Infraestructura"
-      org: "Aena"
-      body: "Administración de 100-150 servidores físicos y virtuales (Windows Server, SUSE Linux) sobre Hyper-V y VMware, con soporte 24/7 en turnos de 12 horas a más de 300 usuarios. Propuse e implementé el despliegue de una aplicación open source con Docker para salvar las limitaciones de dependencias de los servidores SUSE: fue la primera vez que el equipo usó contenedores. Además, monitorización y respuesta a alarmas, parcheo mensual de servidores Windows y seguimiento de backups."
-    - when: "2025 — actualidad"
-      role: "Desarrollador backend · Java / Spring Boot"
-      org: "Minsait"
-      body: "Desarrollo backend en Java y Spring Boot dentro de un equipo con metodología ágil."
-    - when: "2020 — 2026"
-      role: "Grado en Ingeniería Informática"
-      org: "Universidad de Alicante"
-      body: "TFG sobre Kubeflow en Kubernetes, entregado en diciembre de 2025 y defendido en enero de 2026."
-
 blog:
-  kicker: "05 · Blog"
+  kicker: "04 · Blog"
   title: "Lo que aprendo, por escrito."
   all: "Todos los posts"
   kicker_page: "Blog"
@@ -142,7 +143,7 @@ blog:
   lead: "Lo que voy aprendiendo montando y rompiendo infraestructura: Kubernetes, Talos Linux, Proxmox y mi homelab."
   back: "Blog"
   toc: "En este post"
-  cta: "¿Te interesa cómo trabajo? Hablemos."
+  cta: "¿Quieres comentar algo del post? Escríbeme."
 
 notfound:
   kicker: "404"
@@ -152,14 +153,14 @@ notfound:
   blog: "Ver el blog"
 
 contact:
-  kicker: "06 · Contacto"
-  title: "¿Tu equipo de plataforma necesita a alguien que ya opere Kubernetes por gusto?"
-  lead: "Busco un puesto DevOps / Platform / SRE en Barcelona."
+  kicker: "05 · Contacto"
+  title: "Busco un puesto de Platform, DevOps o SRE en Barcelona."
+  lead: "Si tu equipo está contratando, o quieres comentar algo de lo que hay aquí, escríbeme."
   email: "jcorbalan@mailbox.org"
   links:
     - { label: "LinkedIn", href: "https://www.linkedin.com/in/jcorbalanm/" }
     - { label: "GitHub", href: "https://github.com/jcorbalanm" }
 
 footer:
-  built: "Hecho a mano con Hugo."
+  built: "Hecho con Claude y Hugo."
   source: { label: "Código", href: "https://github.com/jcorbalanm/jcorbalan.com" }
