@@ -143,7 +143,7 @@ blog:
   lead: "What I learn building and breaking infrastructure: Kubernetes, Talos Linux, Proxmox and my homelab."
   back: "Blog"
   toc: "On this page"
-  cta: "Want to talk about this post? Email me."
+  cta: "Want to talk about this post?"
 
 notfound:
   kicker: "404"

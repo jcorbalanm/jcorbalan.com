@@ -15,7 +15,7 @@ document.documentElement.classList.add("reveal-observing");
 
 const themeColor = document.querySelector('meta[name="theme-color"]');
 const paintThemeColor = () => {
-  themeColor.content = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim();
+  themeColor.content = getComputedStyle(document.body).backgroundColor;
 };
 paintThemeColor();
 document.querySelector("[data-theme-toggle]").addEventListener("click", () => {

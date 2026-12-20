@@ -25,7 +25,7 @@
     </div>
     <footer class="post-foot">
       <p>{{ $c.blog.cta }}</p>
-      <a class="btn" href="{{ "" | relLangURL }}{{ $c.nav.cta.href }}">{{ $c.nav.cta.label }} {{ partial "icon.html" "arrow" }}</a>
+      <a class="btn" href="mailto:{{ $c.contact.email }}">{{ partial "icon.html" "mail" }} {{ $c.hero.email.label }}</a>
     </footer>
   </article>
 </main>

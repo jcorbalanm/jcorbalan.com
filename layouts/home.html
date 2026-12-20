@@ -66,7 +66,7 @@
           {{- end }}
         </div>
       </div>
-      <div class="featured-art">
+      <div class="featured-art" aria-hidden="true">
         {{ partial "topology.html" .topology }}
       </div>
       <ul class="chips">{{ range .stack }}<li>{{ . }}</li>{{ end }}</ul>

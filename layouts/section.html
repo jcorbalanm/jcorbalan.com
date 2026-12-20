@@ -6,7 +6,7 @@
     <p class="kicker mono">{{ $c.blog.kicker_page }}</p>
     <h1 class="page-title">{{ $c.blog.title_page }}</h1>
     <p class="lead">{{ $c.blog.lead }}</p>
-    {{ partial "post-list.html" (dict "pages" .Pages.ByDate.Reverse "c" $c) }}
+    {{ partial "post-list.html" (dict "pages" .Pages.ByDate.Reverse) }}
   </section>
 </main>
 {{ partial "footer.html" . }}

@@ -5,7 +5,7 @@
 
 <header class="nav" data-nav>
   <div class="wrap nav-inner">
-    <a class="brand" href="{{ $home }}">{{ $c.hero.title_a }} {{ $c.hero.title_b }}</a>
+    <a class="brand" href="{{ $home }}">{{ $c.hero.title_a }}<span class="brand-last"> {{ $c.hero.title_b }}</span></a>
     <nav class="nav-links" aria-label="main">
       {{- range $c.nav.links }}
         {{- $href := .href }}

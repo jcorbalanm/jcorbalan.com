@@ -1,25 +1,26 @@
 :root {
-  --bg: #07080c;
-  --bg-1: #0c0e15;
-  --bg-2: #11141d;
-  --line: rgba(255, 255, 255, .08);
-  --line-2: rgba(255, 255, 255, .14);
-  --line-3: rgba(255, 255, 255, .24);
-  --glass: rgba(255, 255, 255, .03);
-  --glass-2: rgba(255, 255, 255, .07);
-  --text: #e9ecf4;
-  --prose: #c9cdd8;
-  --muted: #8d93a5;
-  --dim: #5d6375;
-  --blue: #6d93ff;
-  --blue-hi: #9db6ff;
-  --violet: #a184ff;
-  --green: #3ee0a1;
-  --amber: #ffc46b;
-  --on-accent: #0a0b10;
-  --btn-hover: #fff;
-  --window-dot: #262a36;
-  --sheen: rgba(255, 255, 255, .08);
+  color-scheme: light dark;
+  --bg: light-dark(#f6f7fb, #07080c);
+  --bg-1: light-dark(#ffffff, #0c0e15);
+  --bg-2: light-dark(#eef1f7, #11141d);
+  --line: light-dark(rgba(15, 23, 42, .08), rgba(255, 255, 255, .08));
+  --line-2: light-dark(rgba(15, 23, 42, .14), rgba(255, 255, 255, .14));
+  --line-3: light-dark(rgba(15, 23, 42, .26), rgba(255, 255, 255, .24));
+  --glass: light-dark(rgba(15, 23, 42, .025), rgba(255, 255, 255, .03));
+  --glass-2: light-dark(rgba(15, 23, 42, .06), rgba(255, 255, 255, .07));
+  --text: light-dark(#0e1320, #e9ecf4);
+  --prose: light-dark(#2c3343, #c9cdd8);
+  --muted: light-dark(#586174, #8d93a5);
+  --dim: light-dark(#8a93a6, #5d6375);
+  --blue: light-dark(#3b63e6, #6d93ff);
+  --blue-hi: light-dark(#2747b8, #9db6ff);
+  --violet: light-dark(#7a5af0, #a184ff);
+  --green: light-dark(#0d9b6b, #3ee0a1);
+  --amber: light-dark(#b4761a, #ffc46b);
+  --on-accent: light-dark(#fff, #0a0b10);
+  --btn-hover: light-dark(#222b3d, #fff);
+  --window-dot: light-dark(#d6dbe5, #262a36);
+  --sheen: light-dark(rgba(59, 99, 230, .08), rgba(255, 255, 255, .08));
   --glow: .28;
 
   --r-xs: 6px;
@@ -37,32 +38,11 @@
 
   --sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
-  color-scheme: dark;
 }
-[data-theme="light"] {
-  --bg: #f6f7fb;
-  --bg-1: #ffffff;
-  --bg-2: #eef1f7;
-  --line: rgba(15, 23, 42, .08);
-  --line-2: rgba(15, 23, 42, .14);
-  --line-3: rgba(15, 23, 42, .26);
-  --glass: rgba(15, 23, 42, .025);
-  --glass-2: rgba(15, 23, 42, .06);
-  --text: #0e1320;
-  --prose: #2c3343;
-  --muted: #586174;
-  --dim: #8a93a6;
-  --blue: #3b63e6;
-  --blue-hi: #2747b8;
-  --violet: #7a5af0;
-  --green: #0d9b6b;
-  --amber: #b4761a;
-  --on-accent: #fff;
-  --btn-hover: #222b3d;
-  --window-dot: #d6dbe5;
-  --sheen: rgba(59, 99, 230, .08);
-  --glow: .16;
-  color-scheme: light;
+[data-theme="dark"] { color-scheme: dark; }
+[data-theme="light"] { color-scheme: light; --glow: .16; }
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) { --glow: .16; }
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -396,9 +376,12 @@ h2 { font-size: clamp(34px, 4.6vw, 54px); letter-spacing: -.04em; max-width: 18c
 .js .reveal.in { opacity: 1; translate: 0 0; }
 @keyframes reveal-without-script { to { opacity: 1; translate: 0 0; } }
 
-@media (max-width: 1000px) {
+@media (max-width: 1100px) {
   .nav-inner { grid-template-columns: auto 1fr; }
   .nav-links { display: none; }
+}
+@media (max-width: 1000px) {
+  .me { justify-self: start; }
   .hero { grid-template-columns: minmax(0, 1fr); padding-top: 48px; }
   .hero h1 { font-size: clamp(44px, 6.4vw, 64px); }
   .hero .lead { min-height: 0; }
@@ -435,4 +418,7 @@ h2 { font-size: clamp(34px, 4.6vw, 54px); letter-spacing: -.04em; max-width: 18c
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .layer { opacity: 1; translate: none; }
   .js .reveal { opacity: 1; translate: none; }
+}
+@media (max-width: 380px) {
+  .brand-last { display: none; }
 }
