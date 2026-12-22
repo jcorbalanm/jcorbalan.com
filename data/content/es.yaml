@@ -1,6 +1,6 @@
 meta:
   title: "Julio Corbalán — Platform & DevOps Engineer"
-  description: "Ingeniero informático en Barcelona. Kubernetes HA con Talos Linux sobre Proxmox, Kubeflow, NixOS declarativo con Nix flakes y CI en GitHub Actions."
+  description: "Ingeniero informático en Barcelona: sistemas 24/7 en Aena y desarrollo Java en Minsait. Kubernetes HA con Talos Linux sobre Proxmox, Kubeflow, NixOS declarativo con Nix flakes y CI en GitHub Actions."
 
 nav:
   links:
@@ -16,7 +16,7 @@ hero:
   eyebrow: "Platform · DevOps · SRE — Barcelona"
   title_a: "Julio"
   title_b: "Corbalán"
-  lead: "Soy ingeniero informático y he administrado servidores en turnos 24/7 en Aena. En casa opero mi propia plataforma: Kubernetes en alta disponibilidad con Talos Linux sobre Proxmox. Linux es mi sistema de escritorio desde hace más de 6 años y lo administro en servidores desde 2023."
+  lead: "Soy ingeniero informático y he administrado servidores en turnos 24/7 en Aena y he trabajado un año como desarrollador en Minsait (Java, Spring Boot, Oracle). En casa opero mi propia plataforma: Kubernetes en alta disponibilidad con Talos Linux sobre Proxmox. Linux es mi sistema de escritorio desde hace más de 6 años y lo administro en servidores desde 2023."
   email: { label: "Escríbeme" }
   cv: { label: "CV (PDF)", href: "/Julio_Corbalán_Moreno_CV_ES.pdf" }
   card:
@@ -28,10 +28,12 @@ journey:
   title: "De dónde vengo."
   items:
     - when: "2025 — 2026"
-      role: "Ingeniero informático"
+      role: "Desarrollador"
       org: "Minsait"
       points:
-        - "Proyectos para clientes dentro de un equipo con metodología ágil."
+        - "Proyecto de gestión de ayudas a la vivienda para la Generalitat Valenciana, en un equipo de 10–15 personas."
+        - "Desarrollo de funcionalidades asignadas en Oracle (PL/SQL), Spring Boot y ZK Framework."
+        - "Control de versiones con Git y Bitbucket; metodología ágil con Jira."
     - when: "2023 — 2025"
       role: "Técnico de Soporte N1 · Sistemas e Infraestructura"
       org: "Aena"
@@ -122,7 +124,7 @@ stack:
       items: ["NixOS", "Nix flakes", "Home Manager", "Linux", "GitHub Actions", "Git", "Windows Server", "Hyper-V", "VMware"]
     - name: "Backend"
       state: "off"
-      items: ["Java", "Spring Boot", "Angular", "PostgreSQL"]
+      items: ["Java", "Spring Boot", "Oracle · PL/SQL", "ZK Framework"]
     - name: "Lo siguiente"
       state: "next"
       items: ["Terraform", "Ansible", "AWS"]

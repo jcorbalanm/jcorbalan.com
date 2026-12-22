@@ -1,6 +1,6 @@
 meta:
   title: "Julio Corbalán — Platform & DevOps Engineer"
-  description: "Computer engineer in Barcelona. HA Kubernetes on Talos Linux over Proxmox, Kubeflow, declarative NixOS with Nix flakes and CI on GitHub Actions."
+  description: "Computer engineer in Barcelona: 24/7 systems ops at Aena and Java development at Minsait. HA Kubernetes on Talos Linux over Proxmox, Kubeflow, declarative NixOS with Nix flakes and CI on GitHub Actions."
 
 nav:
   links:
@@ -16,7 +16,7 @@ hero:
   eyebrow: "Platform · DevOps · SRE — Barcelona"
   title_a: "Julio"
   title_b: "Corbalán"
-  lead: "I'm a computer engineer, and I've administered servers on 24/7 shifts at Aena. At home I run my own platform: highly available Kubernetes on Talos Linux over Proxmox. Linux has been my desktop OS for 6+ years, and I've run it on servers since 2023."
+  lead: "I'm a computer engineer, and I've administered servers on 24/7 shifts at Aena and spent a year as a developer at Minsait (Java, Spring Boot, Oracle). At home I run my own platform: highly available Kubernetes on Talos Linux over Proxmox. Linux has been my desktop OS for 6+ years, and I've run it on servers since 2023."
   email: { label: "Email me" }
   cv: { label: "CV (PDF)", href: "/Julio_Corbalán_Moreno_CV_EN.pdf" }
   card:
@@ -28,10 +28,12 @@ journey:
   title: "Where I come from."
   items:
     - when: "2025 — 2026"
-      role: "Computer engineer"
+      role: "Software Developer"
       org: "Minsait"
       points:
-        - "Client projects within an agile team."
+        - "Housing-aid management project for the Valencian regional government, in a 10–15 person team."
+        - "Developed assigned features in Oracle (PL/SQL), Spring Boot and ZK Framework."
+        - "Version control with Git and Bitbucket; agile workflow in Jira."
     - when: "2023 — 2025"
       role: "Level 1 Technical Support · Systems & Infrastructure"
       org: "Aena"
@@ -122,7 +124,7 @@ stack:
       items: ["NixOS", "Nix flakes", "Home Manager", "Linux", "GitHub Actions", "Git", "Windows Server", "Hyper-V", "VMware"]
     - name: "Backend"
       state: "off"
-      items: ["Java", "Spring Boot", "Angular", "PostgreSQL"]
+      items: ["Java", "Spring Boot", "Oracle · PL/SQL", "ZK Framework"]
     - name: "Up next"
       state: "next"
       items: ["Terraform", "Ansible", "AWS"]
