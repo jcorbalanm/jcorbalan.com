@@ -56,7 +56,7 @@ projects:
         title: "tfg · topología"
         live: "defendido"
         layers:
-          - { name: "Cargas", items: ["Kubeflow", "Dex · SSO"] }
+          - { name: "Cargas", items: ["Kubeflow", "Dex"] }
           - { name: "Orquestación", items: ["Kubernetes"] }
           - { name: "Sistema", items: ["Talos Linux"] }
           - { name: "Virtualización", items: ["Proxmox VE · GPU passthrough"] }
@@ -64,8 +64,8 @@ projects:
         rail: "TrueNAS · NFS"
       tag: "Trabajo Fin de Grado · defendido en enero de 2026"
       title: "Kubeflow sobre Kubernetes para Deep Learning"
-      body: "Plataforma de ML self-hosted para que varios investigadores entrenen modelos en una máquina con dos RTX 4090: Kubeflow sobre Kubernetes con Talos Linux en Proxmox, almacenamiento compartido por NFS desde TrueNAS e inicio de sesión único con Dex."
-      stack: ["Kubeflow", "Kubernetes", "Talos Linux", "Proxmox", "TrueNAS · NFS", "Dex · SSO"]
+      body: "Plataforma de ML self-hosted para que varios investigadores entrenen modelos: Kubeflow desplegado con Kustomize sobre Kubernetes, con Talos Linux en Proxmox y almacenamiento compartido por NFS desde TrueNAS. Prototipo completo en mi equipo y despliegue parcial en la máquina de la universidad, con dos RTX 4090."
+      stack: ["Kubeflow", "Kubernetes", "Helm", "Kustomize", "Talos Linux", "Proxmox", "TrueNAS · NFS", "Dex"]
       links:
         - { label: "Leer la memoria (PDF)", href: "/memoria-tfg.pdf" }
         - { label: "Cómo lo hice", href: "blog/tfg/" }
@@ -118,7 +118,7 @@ stack:
   groups:
     - name: "Infraestructura"
       state: "on"
-      items: ["Kubernetes", "Talos Linux", "Proxmox VE", "Docker", "Traefik", "TrueNAS", "Tailscale", "Kubeflow"]
+      items: ["Kubernetes", "Helm", "Kustomize", "Talos Linux", "Proxmox VE", "Docker", "Traefik", "TrueNAS", "Tailscale", "Kubeflow"]
     - name: "Sistemas y automatización"
       state: "on"
       items: ["NixOS", "Nix flakes", "Home Manager", "Linux", "GitHub Actions", "Git", "Windows Server", "Hyper-V", "VMware"]

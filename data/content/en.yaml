@@ -56,7 +56,7 @@ projects:
         title: "thesis · topology"
         live: "defended"
         layers:
-          - { name: "Workloads", items: ["Kubeflow", "Dex · SSO"] }
+          - { name: "Workloads", items: ["Kubeflow", "Dex"] }
           - { name: "Orchestration", items: ["Kubernetes"] }
           - { name: "OS", items: ["Talos Linux"] }
           - { name: "Virtualization", items: ["Proxmox VE · GPU passthrough"] }
@@ -64,8 +64,8 @@ projects:
         rail: "TrueNAS · NFS"
       tag: "Bachelor's thesis · defended January 2026"
       title: "Kubeflow on Kubernetes for Deep Learning"
-      body: "A self-hosted ML platform so several researchers can train models on a machine with two RTX 4090s: Kubeflow on Kubernetes with Talos Linux on Proxmox, shared NFS storage from TrueNAS and single sign-on with Dex."
-      stack: ["Kubeflow", "Kubernetes", "Talos Linux", "Proxmox", "TrueNAS · NFS", "Dex · SSO"]
+      body: "A self-hosted ML platform so several researchers can train models: Kubeflow deployed with Kustomize on Kubernetes, running Talos Linux on Proxmox, with shared NFS storage from TrueNAS. Full prototype on my own machine and a partial deployment on the university's dual RTX 4090 machine."
+      stack: ["Kubeflow", "Kubernetes", "Helm", "Kustomize", "Talos Linux", "Proxmox", "TrueNAS · NFS", "Dex"]
       links:
         - { label: "Read the thesis (PDF, Spanish)", href: "/memoria-tfg.pdf" }
         - { label: "How I built it", href: "blog/tfg/" }
@@ -118,7 +118,7 @@ stack:
   groups:
     - name: "Infrastructure"
       state: "on"
-      items: ["Kubernetes", "Talos Linux", "Proxmox VE", "Docker", "Traefik", "TrueNAS", "Tailscale", "Kubeflow"]
+      items: ["Kubernetes", "Helm", "Kustomize", "Talos Linux", "Proxmox VE", "Docker", "Traefik", "TrueNAS", "Tailscale", "Kubeflow"]
     - name: "Systems & automation"
       state: "on"
       items: ["NixOS", "Nix flakes", "Home Manager", "Linux", "GitHub Actions", "Git", "Windows Server", "Hyper-V", "VMware"]
